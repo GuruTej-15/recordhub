@@ -18,6 +18,37 @@ export function useSessionManager() {
   const pathname = usePathname();
 
   useEffect(() => {
+    let mounted = true;
+
+    const forceLogoutOnFreshOpen = async () => {
+      try {
+        await fetch('/api/auth/logout', {
+          method: 'POST',
+          credentials: 'include',
+          cache: 'no-store',
+          keepalive: true,
+        });
+      } catch {
+        // Ignore network errors and continue to public home.
+      }
+
+      if (!mounted) return;
+
+      sessionStorage.removeItem(TAB_SESSION_KEY);
+
+      if (window.location.pathname !== '/') {
+        router.replace('/');
+      }
+    };
+
+    forceLogoutOnFreshOpen();
+
+    return () => {
+      mounted = false;
+    };
+  }, [router]);
+
+  useEffect(() => {
     if (pathname?.startsWith('/auth')) {
       return;
     }
