@@ -9,11 +9,6 @@
 ## 🎓 Academic Context
 This project was developed as part of B.Tech CSE coursework to demonstrate full-stack development, system design, and real-world deployment.
 
-## 👥 Team Members
-
-1. GuruTej Pratap (12404367)
-2. Utsav Raj (12407900)
-3. Vijay Kumar (12403914)
 
 ## 📋 Features
 
